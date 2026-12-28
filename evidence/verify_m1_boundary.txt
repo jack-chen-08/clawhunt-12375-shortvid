@@ -1,0 +1,62 @@
+### target=06_variants/m1_boundary
+### date=2026-12-28T21:30:34+08:00
+### exit=1
+### date_end=2026-12-28T21:30:38+08:00
+----- output -----
+V01  PASS  [功能] 页面零 console error / 零 pageerror
+V02  PASS  [功能] 零外部网络请求（file:// 自包含）
+V03  PASS  [视觉] 画布内在尺寸 = 720x1280（9:16）
+V04  PASS  [视觉] 画布显示比例保持 9:16（±1px）
+V05  PASS  [视觉] 1280x860 视口下页面不溢出
+V06  PASS  [定量] data.js 数值真源与 storyboard.json 一致
+V07  PASS  [功能] 镜头序列 6 段，键与名称与分镜表一致
+V08  PASS  [定量] 段时长求和 = total_ms = 15000
+V09  PASS  [定量] 总帧数 = total_ms/1000*fps
+V10  PASS  [功能] seek(0)：段 1、localT=0、frame 0
+V11  FAIL  [功能] 5 个段界点归属下一镜头且 localT=0
+      -> 2400->shot1 lt1;5400->shot2 lt1;8400->shot3 lt1;11000->shot4 lt1;13500->shot5 lt1
+V12  PASS  [定量] seek(15000) 落在末段 localT=1 / frame 449
+V13  PASS  [功能] 越界 seek 被夹到 [0,total_ms]
+V14  PASS  [定量] frameAt 取整规则（floor, 夹到 449）
+V15  PASS  [功能] 时间码读数与 ms 同步（mm:ss.cc）
+V16  PASS  [功能] 镜头标签随段切换
+V17  PASS  [定量] s1 逐字入场：local 0/600/1200ms 的入字数（独立算）
+V18  PASS  [功能] s1 文字总长度 = storyboard 标题 12 字
+V19  PASS  [定量] s1 逐字缩放随本地时间单调（首字已满 1.000）
+V20  PASS  [定量] s2 卡片 x 位移 = from+(to-from)*easeOutCubic（3 点）
+V21  FAIL  [功能] s2 段首卡片停在入场位（from_x）
+      -> []
+V22  PASS  [视觉] s2 段尾三卡落位 to_x 整齐对齐
+V23  PASS  [定量] s3 数字滚动 = target*easeOutCubic(localT)（3 点）
+V24  FAIL  [功能] s3 段首数据归零
+      -> []
+V25  PASS  [定量] s3 段尾数据等于目标值
+V26  PASS  [定量] s3 进度条百分比 = 100*ease（87.5 → 100.0）
+V27  PASS  [视觉] s3 装饰散点 = 24（非降级态）
+V28  PASS  [定量] s4 柱高 = round(h*easeOutCubic)（3 点）
+V29  PASS  [视觉] s4 段尾柱高等于设计值且 4:1 对比
+V30  PASS  [定量] s5 CTA 脉冲 = 1+amp*sin(2π*cycles*localT)（峰 1.060 / 谷 0.940）
+V31  PASS  [功能] 卡拉OK 字幕活跃词 = floor(localT*词数)
+V32  PASS  [视觉] 字幕文案取自 storyboard（不硬编码）
+V33  PASS  [定量] s6 二维码填充格数 = LCG(seed=12375)+定位角 重算值
+V34  PASS  [功能] 二维码不随时间抖动（重 seek 后同值）
+V35  PASS  [定量] 同 ms 重渲染像素哈希完全一致（确定性）
+V36  PASS  [视觉] 相邻帧像素哈希不同（逐帧真有变化）
+V37  PASS  [视觉] 画面非空：量化色数 ≥ 30
+V38  PASS  [视觉] 整体明亮偏暖：均亮>200 且 R>G>B
+V39  PASS  [视觉] 每镜头底色 = storyboard bg（6/6 角点取样）
+V40  PASS  [功能] 播放推进：450ms 内 ms 增加 > 200
+V41  PASS  [功能] 暂停后时间冻结
+V42  PASS  [功能] 拖动时间轴到第 225 帧 = 7500ms
+V43  PASS  [功能] 逐帧步进：下一帧 +1、上一帧 -1
+V44  PASS  [功能] 键盘：→ 步进一帧 / 空格播放暂停
+V45  FAIL  [功能] 镜头列表点击跳到该段起点 5400ms
+      -> ms=5400 shot=2
+V46  PASS  [功能] 倍速 2× 生效且 aria-pressed 互斥
+V47  PASS  [功能] 减少动效：散点归 0、脉冲停摆、motion=reduced
+V48  PASS  [功能] 取消减少动效后恢复（散点 24、脉冲恢复）
+V49  PASS  [定量] 导出计划 = 450 帧 / 30fps / 0→14966.67ms
+V50  PASS  [功能] exportSample 返回 PNG dataURL 且长度 > 20000 字节
+V51  PASS  [定量] 导出逐帧可复现：sample(0) 两次相同且 ≠ sample(225)
+V52  PASS  [功能] 点导出按钮后读数面板给出 450 帧计划
+summary pid=12375 target=06_variants/m1_boundary expected=52 passed=48 failed=4 verdict=RED

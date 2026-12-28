@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>半坡滑板 · 15 秒竖屏短片生成器（12375）</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brandline">
+      <span class="mark">9:16</span>
+      <strong>半坡滑板 · 15 秒竖屏短片</strong>
+      <span class="sub">代码生成 · 逐帧确定 · 可预览可导出</span>
+    </div>
+    <div class="meta" data-testid="timecode" aria-live="off">00:00.00 / 00:15.00</div>
+  </header>
+
+  <main class="main">
+    <section class="stage">
+      <canvas id="film" width="720" height="1280" role="img"
+              aria-label="半坡滑板 15 秒竖屏短片预览画布，720×1280"></canvas>
+      <div class="stagemeta">
+        <span data-testid="shot-label">01 / 开场钩子</span>
+        <span data-testid="frame-readout">f 0 / 450</span>
+        <span data-testid="hash-readout">—</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="row transport">
+        <button type="button" data-testid="btn-play" aria-label="播放或暂停">播放</button>
+        <button type="button" data-testid="btn-prev" aria-label="上一帧">◀ 帧</button>
+        <button type="button" data-testid="btn-next" aria-label="下一帧">帧 ▶</button>
+        <button type="button" data-testid="btn-speed-1" aria-pressed="true">1×</button>
+        <button type="button" data-testid="btn-speed-2" aria-pressed="false">2×</button>
+      </div>
+      <input type="range" data-testid="scrub" min="0" max="450" step="1" value="0"
+             aria-label="时间轴（帧）">
+      <div class="row">
+        <label class="chk"><input type="checkbox" data-testid="chk-reduced"> 减少动效</label>
+        <button type="button" data-testid="btn-export">导出当前帧 PNG</button>
+        <button type="button" data-testid="btn-reset">回到开头</button>
+      </div>
+
+      <h2>分镜表（点一下跳转）</h2>
+      <ul class="shots" data-testid="shot-list"></ul>
+
+      <h2>导出计划</h2>
+      <pre class="mono" data-testid="export-plan">—</pre>
+
+      <h2>探针（当前帧几何真值）</h2>
+      <pre class="mono" data-testid="probe-json">—</pre>
+      <p class="hint">探针只读 storyboard 数值：同 ms 必得同结果。按空格播放、左右键逐帧。</p>
+    </section>
+  </main>
+</div>
+<script src="src/data.js"></script>
+<script src="src/film.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

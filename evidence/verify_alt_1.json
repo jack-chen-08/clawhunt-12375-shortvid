@@ -1,0 +1,519 @@
+{
+  "pid": 12375,
+  "target": "06_variants/alt_1",
+  "checked_at": "2026-12-28T21:30:29",
+  "total": 52,
+  "passed": 52,
+  "failed": 0,
+  "verdict": "GREEN",
+  "rows": [
+    {
+      "id": "V01",
+      "cat": "功能",
+      "name": "页面零 console error / 零 pageerror",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "V02",
+      "cat": "功能",
+      "name": "零外部网络请求（file:// 自包含）",
+      "passed": true,
+      "detail": "ext=0 failed=0"
+    },
+    {
+      "id": "V03",
+      "cat": "视觉",
+      "name": "画布内在尺寸 = 720x1280（9:16）",
+      "passed": true,
+      "detail": "canvas=720x1280"
+    },
+    {
+      "id": "V04",
+      "cat": "视觉",
+      "name": "画布显示比例保持 9:16（±1px）",
+      "passed": true,
+      "detail": "css=360.0x640.0"
+    },
+    {
+      "id": "V05",
+      "cat": "视觉",
+      "name": "1280x860 视口下页面不溢出",
+      "passed": true,
+      "detail": "doc=1280x860 view=1280x860"
+    },
+    {
+      "id": "V06",
+      "cat": "定量",
+      "name": "data.js 数值真源与 storyboard.json 一致",
+      "passed": true,
+      "detail": "[2400, 3000, 3000, 2600, 2500, 1500]"
+    },
+    {
+      "id": "V07",
+      "cat": "功能",
+      "name": "镜头序列 6 段，键与名称与分镜表一致",
+      "passed": true,
+      "detail": "s1,s2,s3,s4,s5,s6"
+    },
+    {
+      "id": "V08",
+      "cat": "定量",
+      "name": "段时长求和 = total_ms = 15000",
+      "passed": true,
+      "detail": "sum=15000"
+    },
+    {
+      "id": "V09",
+      "cat": "定量",
+      "name": "总帧数 = total_ms/1000*fps",
+      "passed": true,
+      "detail": "frames=450 expect=450"
+    },
+    {
+      "id": "V10",
+      "cat": "功能",
+      "name": "seek(0)：段 1、localT=0、frame 0",
+      "passed": true,
+      "detail": "shot=1 lt=0"
+    },
+    {
+      "id": "V11",
+      "cat": "功能",
+      "name": "5 个段界点归属下一镜头且 localT=0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "V12",
+      "cat": "定量",
+      "name": "seek(15000) 落在末段 localT=1 / frame 449",
+      "passed": true,
+      "detail": "shot=6 lt=1 f=449"
+    },
+    {
+      "id": "V13",
+      "cat": "功能",
+      "name": "越界 seek 被夹到 [0,total_ms]",
+      "passed": true,
+      "detail": "lo=0 hi=15000"
+    },
+    {
+      "id": "V14",
+      "cat": "定量",
+      "name": "frameAt 取整规则（floor, 夹到 449）",
+      "passed": true,
+      "detail": "[1, 449, 30]"
+    },
+    {
+      "id": "V15",
+      "cat": "功能",
+      "name": "时间码读数与 ms 同步（mm:ss.cc）",
+      "passed": true,
+      "detail": "['00:00.00', '00:03.45', '00:14.99'] vs ['00:00.00', '00:03.45', '00:14.99']"
+    },
+    {
+      "id": "V16",
+      "cat": "功能",
+      "name": "镜头标签随段切换",
+      "passed": true,
+      "detail": "['01 / 开场钩子', '02 / 三个卖点', '06 / 结尾字标'] vs ['01 / 开场钩子', '02 / 三个卖点', '06 / 结尾字标']"
+    },
+    {
+      "id": "V17",
+      "cat": "定量",
+      "name": "s1 逐字入场：local 0/600/1200ms 的入字数（独立算）",
+      "passed": true,
+      "detail": "got=[0, 5, 12] expect=[0, 5, 12]"
+    },
+    {
+      "id": "V18",
+      "cat": "功能",
+      "name": "s1 文字总长度 = storyboard 标题 12 字",
+      "passed": true,
+      "detail": "len=12 in=12"
+    },
+    {
+      "id": "V19",
+      "cat": "定量",
+      "name": "s1 逐字缩放随本地时间单调（首字已满 1.000）",
+      "passed": true,
+      "detail": "sc[0]=1.000 sc[-1]=0.000"
+    },
+    {
+      "id": "V20",
+      "cat": "定量",
+      "name": "s2 卡片 x 位移 = from+(to-from)*easeOutCubic（3 点）",
+      "passed": true,
+      "detail": "['60.00', '60.63', '100.47'] vs ['60.00', '60.63', '100.47']"
+    },
+    {
+      "id": "V21",
+      "cat": "功能",
+      "name": "s2 段首卡片停在入场位（from_x）",
+      "passed": true,
+      "detail": "['792.00', '792.00', '792.00']"
+    },
+    {
+      "id": "V22",
+      "cat": "视觉",
+      "name": "s2 段尾三卡落位 to_x 整齐对齐",
+      "passed": true,
+      "detail": "['60.00', '60.00', '60.00'] vs ['60.00', '60.00', '60.00']"
+    },
+    {
+      "id": "V23",
+      "cat": "定量",
+      "name": "s3 数字滚动 = target*easeOutCubic(localT)（3 点）",
+      "passed": true,
+      "detail": "['18', '420', '4.3'] vs ['18', '420', '4.3']"
+    },
+    {
+      "id": "V24",
+      "cat": "功能",
+      "name": "s3 段首数据归零",
+      "passed": true,
+      "detail": "['0', '0', '0.0']"
+    },
+    {
+      "id": "V25",
+      "cat": "定量",
+      "name": "s3 段尾数据等于目标值",
+      "passed": true,
+      "detail": "['21', '480', '4.9']"
+    },
+    {
+      "id": "V26",
+      "cat": "定量",
+      "name": "s3 进度条百分比 = 100*ease（87.5 → 100.0）",
+      "passed": true,
+      "detail": "['87.5', '100.0']"
+    },
+    {
+      "id": "V27",
+      "cat": "视觉",
+      "name": "s3 装饰散点 = 24（非降级态）",
+      "passed": true,
+      "detail": "deco=24"
+    },
+    {
+      "id": "V28",
+      "cat": "定量",
+      "name": "s4 柱高 = round(h*easeOutCubic)（3 点）",
+      "passed": true,
+      "detail": "[368, 92] vs [368, 92]"
+    },
+    {
+      "id": "V29",
+      "cat": "视觉",
+      "name": "s4 段尾柱高等于设计值且 4:1 对比",
+      "passed": true,
+      "detail": "[420, 105]"
+    },
+    {
+      "id": "V30",
+      "cat": "定量",
+      "name": "s5 CTA 脉冲 = 1+amp*sin(2π*cycles*localT)（峰 1.060 / 谷 0.940）",
+      "passed": true,
+      "detail": "['1.060', '0.940'] vs ['1.060', '0.940']"
+    },
+    {
+      "id": "V31",
+      "cat": "功能",
+      "name": "卡拉OK 字幕活跃词 = floor(localT*词数)",
+      "passed": true,
+      "detail": "[1, 1]"
+    },
+    {
+      "id": "V32",
+      "cat": "视觉",
+      "name": "字幕文案取自 storyboard（不硬编码）",
+      "passed": true,
+      "detail": "s2=轮子 52mm"
+    },
+    {
+      "id": "V33",
+      "cat": "定量",
+      "name": "s6 二维码填充格数 = LCG(seed=12375)+定位角 重算值",
+      "passed": true,
+      "detail": "got=234 expect=234"
+    },
+    {
+      "id": "V34",
+      "cat": "功能",
+      "name": "二维码不随时间抖动（重 seek 后同值）",
+      "passed": true,
+      "detail": "234"
+    },
+    {
+      "id": "V35",
+      "cat": "定量",
+      "name": "同 ms 重渲染像素哈希完全一致（确定性）",
+      "passed": true,
+      "detail": "f84444c573dde7e:98114 vs f84444c573dde7e:98114"
+    },
+    {
+      "id": "V36",
+      "cat": "视觉",
+      "name": "相邻帧像素哈希不同（逐帧真有变化）",
+      "passed": true,
+      "detail": "f84444c573dde7e vs 8e3ece1c80e2e2fa"
+    },
+    {
+      "id": "V37",
+      "cat": "视觉",
+      "name": "画面非空：量化色数 ≥ 30",
+      "passed": true,
+      "detail": "uniq=46"
+    },
+    {
+      "id": "V38",
+      "cat": "视觉",
+      "name": "整体明亮偏暖：均亮>200 且 R>G>B",
+      "passed": true,
+      "detail": "rgb=243/224/190"
+    },
+    {
+      "id": "V39",
+      "cat": "视觉",
+      "name": "每镜头底色 = storyboard bg（6/6 角点取样）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "V40",
+      "cat": "功能",
+      "name": "播放推进：450ms 内 ms 增加 > 200",
+      "passed": true,
+      "detail": "ms=466.6"
+    },
+    {
+      "id": "V41",
+      "cat": "功能",
+      "name": "暂停后时间冻结",
+      "passed": true,
+      "detail": "466.6 -> 466.6"
+    },
+    {
+      "id": "V42",
+      "cat": "功能",
+      "name": "拖动时间轴到第 225 帧 = 7500ms",
+      "passed": true,
+      "detail": "f=225 ms=7500"
+    },
+    {
+      "id": "V43",
+      "cat": "功能",
+      "name": "逐帧步进：下一帧 +1、上一帧 -1",
+      "passed": true,
+      "detail": "1,0"
+    },
+    {
+      "id": "V44",
+      "cat": "功能",
+      "name": "键盘：→ 步进一帧 / 空格播放暂停",
+      "passed": true,
+      "detail": "frame=1 playing=True"
+    },
+    {
+      "id": "V45",
+      "cat": "功能",
+      "name": "镜头列表点击跳到该段起点 5400ms",
+      "passed": true,
+      "detail": "ms=5400 shot=3"
+    },
+    {
+      "id": "V46",
+      "cat": "功能",
+      "name": "倍速 2× 生效且 aria-pressed 互斥",
+      "passed": true,
+      "detail": "[2, 'true', 'false']"
+    },
+    {
+      "id": "V47",
+      "cat": "功能",
+      "name": "减少动效：散点归 0、脉冲停摆、motion=reduced",
+      "passed": true,
+      "detail": "deco=0 cta=1.000 motion=reduced"
+    },
+    {
+      "id": "V48",
+      "cat": "功能",
+      "name": "取消减少动效后恢复（散点 24、脉冲恢复）",
+      "passed": true,
+      "detail": "deco=24"
+    },
+    {
+      "id": "V49",
+      "cat": "定量",
+      "name": "导出计划 = 450 帧 / 30fps / 0→14966.67ms",
+      "passed": true,
+      "detail": "{\"frames\": 450, \"fps\": 30, \"totalMs\": 15000, \"firstMs\": 0, \"lastMs\": 14966.67, \"stepMs\": 33.33, \"pixelRatio\": 1, \"size\": [720, 1280]}"
+    },
+    {
+      "id": "V50",
+      "cat": "功能",
+      "name": "exportSample 返回 PNG dataURL 且长度 > 20000 字节",
+      "passed": true,
+      "detail": "len=51962"
+    },
+    {
+      "id": "V51",
+      "cat": "定量",
+      "name": "导出逐帧可复现：sample(0) 两次相同且 ≠ sample(225)",
+      "passed": true,
+      "detail": "same2=True diff=True"
+    },
+    {
+      "id": "V52",
+      "cat": "功能",
+      "name": "点导出按钮后读数面板给出 450 帧计划",
+      "passed": true,
+      "detail": "{\"frames\":450,\"fps\":30,\"totalMs\":15000,\"firstMs\":0,\"lastMs\":14966.67,\"stepMs\":33.33,\"pixelRatio\":1,\"size\":[720,1280]}"
+    }
+  ],
+  "probe_samples": {
+    "s1": {
+      "ms": 2360,
+      "shot": 1,
+      "key": "s1",
+      "name": "开场钩子",
+      "localT": 0.983,
+      "localMs": 2360,
+      "frame": 70,
+      "deco": 0,
+      "sub": null,
+      "charsIn": 12,
+      "cardX": null,
+      "statValues": null,
+      "barH": null,
+      "ctaScale": null,
+      "qrCells": null,
+      "barPct": null,
+      "charScale": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "s2": {
+      "ms": 5360,
+      "shot": 2,
+      "key": "s2",
+      "name": "三个卖点",
+      "localT": 0.987,
+      "localMs": 2960,
+      "frame": 160,
+      "deco": 0,
+      "sub": 2,
+      "charsIn": null,
+      "cardX": [
+        60,
+        60,
+        60
+      ],
+      "statValues": null,
+      "barH": null,
+      "ctaScale": null,
+      "qrCells": null,
+      "barPct": null
+    },
+    "s3": {
+      "ms": 8360,
+      "shot": 3,
+      "key": "s3",
+      "name": "数据滚动",
+      "localT": 0.987,
+      "localMs": 2960,
+      "frame": 250,
+      "deco": 24,
+      "sub": null,
+      "charsIn": null,
+      "cardX": null,
+      "statValues": [
+        "21",
+        "480",
+        "4.9"
+      ],
+      "barH": null,
+      "ctaScale": null,
+      "qrCells": null,
+      "barPct": "100.0"
+    },
+    "s4": {
+      "ms": 10960,
+      "shot": 4,
+      "key": "s4",
+      "name": "前后对比",
+      "localT": 0.985,
+      "localMs": 2560,
+      "frame": 328,
+      "deco": 0,
+      "sub": null,
+      "charsIn": null,
+      "cardX": null,
+      "statValues": null,
+      "barH": [
+        420,
+        105
+      ],
+      "ctaScale": null,
+      "qrCells": null,
+      "barPct": null
+    },
+    "s5": {
+      "ms": 13460,
+      "shot": 5,
+      "key": "s5",
+      "name": "报价卡",
+      "localT": 0.984,
+      "localMs": 2460,
+      "frame": 403,
+      "deco": 24,
+      "sub": 1,
+      "charsIn": null,
+      "cardX": null,
+      "statValues": null,
+      "barH": null,
+      "ctaScale": "0.988",
+      "qrCells": null,
+      "barPct": null
+    },
+    "s6": {
+      "ms": 14960,
+      "shot": 6,
+      "key": "s6",
+      "name": "结尾字标",
+      "localT": 0.973,
+      "localMs": 1460,
+      "frame": 448,
+      "deco": 0,
+      "sub": null,
+      "charsIn": null,
+      "cardX": null,
+      "statValues": null,
+      "barH": null,
+      "ctaScale": null,
+      "qrCells": 234,
+      "barPct": null
+    }
+  },
+  "hash_3450": "f84444c573dde7e:98114",
+  "shots": [
+    "shot1_s1.png",
+    "shot2_s2.png",
+    "shot3_s3.png",
+    "shot4_s4.png",
+    "shot5_s5.png",
+    "shot6_s6.png"
+  ]
+}
